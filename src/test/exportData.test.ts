@@ -19,7 +19,7 @@ function makeTransaction(overrides: Partial<Transaction> = {}): Transaction {
 function captureCSV(): { getCsv: () => string } {
   let csv = '';
   const OrigBlob = globalThis.Blob;
-  vi.spyOn(globalThis, 'Blob').mockImplementation((parts?: BlobPart[], options?: BlobPropertyBag) => {
+  vi.spyOn(globalThis, 'Blob').mockImplementation(function (parts?: BlobPart[], options?: BlobPropertyBag) {
     if (parts && parts.length > 0 && typeof parts[0] === 'string') {
       csv = parts[0] as string;
     }
